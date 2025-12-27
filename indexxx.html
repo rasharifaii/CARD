@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Flip Project</title>
+    <link rel="stylesheet" href="indexxx.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="cards-container">
+
+<!-- CARD 1 -->
+<div class="card">
+  <div class="front-page" style="background-image: url('Rasmousa.jpeg');">
+    <div class="card-info">
+      <h2>Reem AL Rifaei</h2>
+      <p>Laboratory Science</p>
+    </div>
+  </div>
+
+  <div class="back-page">
+    <div class="card-content">
+      <h3>Reem AL Rifaei</h3>
+      <button class="card-button" data-modal="modal-reem">
+        Explore More
+      </button>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/reemrifaei_/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.instagram.com/reemrifaei/"><i class="fab fa-facebook"></i></a>
+    </div>
+  </div>
+</div>
+
+
+        <!-- CARD 2 -->
+<div class="card">
+  <div class="front-page" style="background-image: url('WhatsApp\ Image\ 2025-09-20\ at\ 01.01.28.jpeg');">
+    <div class="card-info">
+      <h2>Rasha AL Rifaii</h2>
+      <p>Front-end Web Developer</p>
+    </div>
+  </div>
+
+  <div class="back-page">
+    <div class="card-content">
+      <h3>Rasha AL Rifaii</h3>
+      <button class="card-button" data-modal="modal-rasha">
+        Explore More
+      </button>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/rasha.rifaii/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/rasha-al-rifaii-08a996382/"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/rasharifaii"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+  <div class="front-page" style="background-image: url('Asmaa.jpeg');">
+    <div class="card-info">
+      <h2>Asmaa Adass</h2>
+      <p>Front-end Web Developer</p>
+    </div>
+  </div>
+
+  <div class="back-page">
+    <div class="card-content">
+      <h3>Asmaa Adass</h3>
+      <button class="card-button" data-modal="modal-asmaa">
+        Explore More
+      </button>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/coding_mento/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/asmaa-adass-a798a435b/"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/codingmento"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</div>
+
+    </div>
+
+    <!-- MODAL -->
+<div id="modal-rasha" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>About Rasha</h3>
+    <p>
+      Rasha is a front-end developer passionate about building
+      interactive and responsive web applications.
+    </p>
+  </div>
+</div>
+
+<div id="modal-asmaa" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>About Asmaa</h3>
+    <p>
+      Asmaa is a Business Administration student at SNHU with a strong passion for programming.
+      She is self-learning front-end development (HTML, CSS, JavaScript) and runs the
+      YouTube channel <b>Coding Mento</b>.
+    </p>
+  </div>
+</div>
+
+<div id="modal-reem" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>About Reem</h3>
+    <p>
+      Reem is a Laboratory Science specialist with an interest in medical research and analysis.
+    </p>
+  </div>
+</div>
+
+
+
+    <!-- JS -->
+<script>
+  // Flip card
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      card.classList.toggle("flipped");
+    });
+  });
+
+  // Open modal
+  document.querySelectorAll(".card-button").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const modalId = btn.dataset.modal;
+      document.getElementById(modalId).style.display = "flex";
+    });
+  });
+
+  // Close modal
+  document.querySelectorAll(".close").forEach(closeBtn => {
+    closeBtn.addEventListener("click", () => {
+      closeBtn.closest(".modal").style.display = "none";
+    });
+  });
+
+  // Click outside modal
+  window.addEventListener("click", e => {
+    if (e.target.classList.contains("modal")) {
+      e.target.style.display = "none";
+    }
+  });
+</script>
+
+
+</body>
+</html>
